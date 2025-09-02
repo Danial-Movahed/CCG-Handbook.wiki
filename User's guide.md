@@ -75,13 +75,13 @@ If you encounter any problems during server launching be sure to check FAQ.
 
 Now you're presented with your selected notebook UI, Here we only focus on two main UIs: JupyterNotebook and JupyterLab
 
-| ![](/home/danial/Pictures/Screenshots/Screenshot_20250902_095815.png) |
-|:---------------------------------------------------------------------:|
-| *JupyterLab UI*                                                       |
+| ![](Pics/JupyterLabUI.png) |
+|:--------------------------:|
+| *JupyterLab UI*            |
 
-| ![](/home/danial/Pictures/Screenshots/Screenshot_20250902_100228.png) |
-|:---------------------------------------------------------------------:|
-| *JupyterNotebook UI*                                                  |
+| ![](Pics/JupyterNotebookUI.png) |
+|:-------------------------------:|
+| *JupyterNotebook UI*            |
 
 ### Programming in IPyNotebook
 
