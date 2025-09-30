@@ -2,8 +2,8 @@
 
 This handbook consists of these parts:
 
-1. User's guide
+1. List of comupters, specs, and their roles
 
-2. System admin's handbook for ISLab
+2. User's guide
 
-3. List of comupters, specs, and their roles
+3. Jupyter CCG image Dockerfile for reference.
