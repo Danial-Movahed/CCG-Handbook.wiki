@@ -1,3 +1,4 @@
+```dockerfile
 # Start from the minimal Jupyter notebook image
 FROM quay.io/jupyter/minimal-notebook:latest
 
@@ -38,3 +39,5 @@ COPY --chmod=777 sbulogout /usr/bin
 
 
 # Note: We don't specify CMD, so it inherits from jupyter/minimal-notebook
+
+```
