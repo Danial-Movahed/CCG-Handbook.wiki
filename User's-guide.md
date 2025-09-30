@@ -326,7 +326,11 @@ And for JupyterNotebook
 
 A: If your server is stuck on launching first check event logs to see which step it is getting stuck in.
 
-- If it is 
+- If it is getting stuck on PVC creation and it is your first time launching a server then wait for at least 5 mins. It is normal for PVC creation to take a while for the first time.
+- If it is getting stuck on PVC for more than 5 mins, then there might be something wrong with our NAS, contact system admin.
+- If it getting stuck on assigning pod to node then the worker machine you chose might be overloaded. Wait and try again later.
+
+If the problem still persists even after some time, then inform system admin.
 
 ## Package
 
