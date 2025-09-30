@@ -313,7 +313,7 @@ A: **Containers** are a small and fast isolated environments for development. Th
 ### Q: How can I create a custom container image and use it for my container?
 
 A: If there is a system package that you need or you want more control over your container, you might want to consider creating your own container image. One the easiest ways to create a container image is by using **Dockerfile**.
-1. Prepare your Dockerfile with all modifications you need. Please refer to docker documentation for Dockerfile syntax and features to learn more. The Dockerfile for Jupyter CCG Image is shared for your reference.
+1. Prepare your Dockerfile with all modifications you need. Please refer to docker documentation for Dockerfile syntax and features to learn more. The Dockerfile for Jupyter CCG Image is shared for your reference. See image requirements
 2. Build your image either with podman or docker:
 ```bash
 docker build -t yourtagname path/to/directory/containing/Dockerfile
@@ -333,7 +333,11 @@ or
 podman push jupyter.islabccg.ir:5000/yourtagname:latest
 ```
 
-### Q: I want to push but there is an error about server giving http response
+### Q: What are the required packages for my custom image?
+A: Your container image must have jupyter installed either lab or notebook and it should support the start script found in **jupyter docker stacks** images as our spawning method relies on some initialization done by that script. It is recommended to also include an init process in your image such as tini.
+All of these requirements are met in images made by **jupyter docker stacks** therefore it is recommended to use their images (e.g minimal jupyter) as your base image in your Dockerfile and do not explicitly set _CMD_ or _ENTRYPOINT_ unless you're an advanced user and you know what you're doing. See Jupyter CCG Dockerfile for an example.
+
+### Q: I want to push but there is an error about server giving http response.
 A: Our container registry is not configured to use https (because it is running in a local trusted environment) so it must be marked as insecure to allow pushing. Either mark is as insecure in your system registry config or use `--tls-verify=false`.
 ```bash
 podman push --tls-verify=false jupyter.islabccg.ir:5000/yourtagname:latest
