@@ -49,13 +49,13 @@ Most options here are self-explanatory. Here is a quick rundown of them
   
   > Note: There is no guarantee about given machine be same every time you request for a server
 
-- Second choice lets you customize your requested CPU server. It allows you to choose a machine and lets you select the prebuild CCG image or your own customized image (See FAQ for docker images and why & how to create them). It also allows for manual base URL selection for advanced users (See FAQ, Other notebook ui part)
+- Second choice lets you customize your requested CPU server. It allows you to choose a machine and lets you select the prebuild CCG image or your own customized image (See FAQ for container images and why & how to create them). It also allows for manual base URL selection for advanced users (See FAQ, Other notebook ui part)
   
   > Note: Please make sure to choose your machine wisely and take your code complexity and other people into consideration to make sure no single machine gets overloaded. This option gives you the power to change machine but with great power comes great responsibility
 
 - Third choice is like the last one, it allows you to customize your requested server but this option requests a GPU server. At the time of writing this guide only Giv has a usage GPU.
   
-  > Note: The default JupyterCCG image doesn't have any cuda, nvidia driver, etc stuff installed. Make sure to use an image with all your needed gpu drivers and libraries. To create a customized docker image check FAQ
+  > Note: The default JupyterCCG image doesn't have any cuda, nvidia driver, etc stuff installed. Make sure to use an image with all your needed gpu drivers and libraries. To create a customized container image check FAQ
 
 ## Server request
 
@@ -193,7 +193,7 @@ To stop your server, first go to *control panel* by selecting File > Hub control
 
 # Data management
 
-Launched servers are based on docker images so root file system is recreated ondemand, so all data **except** everything in your *home* directory is preserved between server launches and between all computers.
+Launched servers are based on container images so root file system is recreated ondemand, so all data **except** everything in your *home* directory is preserved between server launches and between all computers.
 
 > Note: Your username inside server is *jovyan*, your home directory is mounted on /home/jovyan
 
@@ -209,7 +209,7 @@ There is two types of packages:
    
    > Note: As mentioned before root is recreated everytime so installing packages in a running server does not make sense and it is disabled.
    > 
-   > Therefore if you need a specific system package please create your own customized docker image. (Refer to FAQ for guide).
+   > Therefore if you need a specific system package please create your own customized container image. (Refer to FAQ for guide).
 
 2. Python package
 
@@ -304,7 +304,40 @@ If pinging by ip works but not domain, then disable *dns rebind attack protectio
 
 A: Connect your drive to *Rostam*, then connect to your share from there and copy your file. If the speed isn't still enough, inform admin to copy your data directly to the filesystem.
 
-## Docker
+## Container
+
+### Q: What are containers and why we are using it
+
+A: **Containers** are a small and fast isolated environments for development. They allow us to have a robust environment that can be shared and used in different places without breaking the environment for runtime and development. Essentially containers are very similar to VMs but because they use the host kernel, the overhead is very small and therefore much more performant than VMs. We use _kubernetes_ as our container manager and each jupyter server launched, is a container. Each container is created from a **container image** and Images are stored either locally or on a **container registry**. We have a container registry on `jupyter.islabccg.ir:5000` and we have created a custom container image with most used packages in it (Jupyter CCG Image).
+
+### Q: How can I create a custom container image and use it for my container?
+
+A: If there is a system package that you need or you want more control over your container, you might want to consider creating your own container image. One the easiest ways to create a container image is by using **Dockerfile**.
+1. Prepare your Dockerfile with all modifications you need. Please refer to docker documentation for Dockerfile syntax and features to learn more. The Dockerfile for Jupyter CCG Image is shared for your reference.
+2. Build your image either with podman or docker:
+```bash
+docker build -t yourtagname path/to/directory/containing/Dockerfile
+or
+podman build -t yourtagname path/to/directory/containing/Dockerfile
+```
+3. Tag your image for pushing to registry:
+```bash
+docker tag yourtagname jupyter.islabccg.ir:5000
+or
+podman tag yourtagname jupyter.islabccg.ir:5000
+```
+4. Push your image:
+```bash
+docker push jupyter.islabccg.ir:5000/yourtagname:latest
+or
+podman push jupyter.islabccg.ir:5000/yourtagname:latest
+```
+
+### Q: I want to push but there is an error about server giving http response
+A: Our container registry is not configured to use https (because it is running in a local trusted environment) so it must be marked as insecure to allow pushing. Either mark is as insecure in your system registry config or use `--tls-verify=false`.
+```bash
+podman push --tls-verify=false jupyter.islabccg.ir:5000/yourtagname:latest
+```
 
 ## Jupyter
 
