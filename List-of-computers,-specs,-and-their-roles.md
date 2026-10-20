@@ -1,4 +1,4 @@
-# List of comupters, specs, and their roles
+# List of computers, specs, and their roles
 
 ### Managers:
 
