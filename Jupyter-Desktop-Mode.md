@@ -1,0 +1,1 @@
+The newly added jupyter desktop mode is powered by https://github.com/jupyterhub/jupyter-remote-desktop-proxy. To see its features and Dockerfile to add custom features see their GitHub.
